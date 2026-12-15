@@ -46,8 +46,9 @@ export const DevAvatars = () => {
 
     // 候補アバターの見た目を撮るための口（検証専用）。撮影用カメラで直接renderするので
     // 操作ヒントのDOMオーバーレイが写り込まない。
-    ;(globalThis as unknown as { __portrait?: (d: number) => string | null }).__portrait = (
+    ;(globalThis as unknown as { __portrait?: (d: number, dy?: number) => string | null }).__portrait = (
       distance: number,
+      dy = 0,
     ) => {
       let head: Object3D | null = null
       scene.traverse((o) => {
@@ -57,6 +58,7 @@ export const DevAvatars = () => {
       const aim = new Vector3()
       ;(head as Object3D).getWorldPosition(aim)
       if (distance > 1) aim.y -= 0.75
+      aim.y += dy
       const shot = new PerspectiveCamera(30, 1, 0.01, 100)
       shot.position.set(aim.x, aim.y, aim.z + distance)
       shot.lookAt(aim)

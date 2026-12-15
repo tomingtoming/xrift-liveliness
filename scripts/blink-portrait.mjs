@@ -15,7 +15,7 @@ const grab = async (want, name) => {
     globalThis.__scene.traverse(o => { if (v === null && o.name === 'VRMExpression_blink') v = o.weight })
     return v !== null && (w === 'open' ? v < 0.02 : v > 0.85)
   }, want, { timeout: 30000, polling: 'raf' })
-  const url = await page.evaluate((d) => globalThis.__portrait(d), dist)
+  const url = await page.evaluate(([d, dy]) => globalThis.__portrait(d, dy), [dist, Number(process.env.DY ?? 0)])
   fs.writeFileSync(`out/${name}`, Buffer.from(url.split(',')[1], 'base64'))
 }
 await grab('open', 'p_open.png')
